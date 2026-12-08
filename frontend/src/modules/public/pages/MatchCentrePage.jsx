@@ -65,7 +65,7 @@ export default function MatchCentrePage() {
   const [day, setDay] = useState(null);
 
   useEffect(() => {
-    document.title = 'Sports Bidar | Cricket Live & Replays';
+    document.title = 'Bidar Sports | Cricket Live & Replays';
   }, []);
 
   // Tournaments rarely change; refresh every 5 minutes.

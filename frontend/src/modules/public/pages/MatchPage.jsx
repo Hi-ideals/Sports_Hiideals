@@ -91,7 +91,7 @@ export default function MatchPage() {
   const more = useMemo(() => groupMatches((others || []).filter((m) => m.match_code !== code)), [others, code]);
 
   useEffect(() => {
-    if (match) document.title = `${match.team_a.short_name} vs ${match.team_b.short_name} · ${match.match_code} | Sports Bidar`;
+    if (match) document.title = `${match.team_a.short_name} vs ${match.team_b.short_name} · ${match.match_code} | Bidar Sports`;
   }, [match]);
 
   if (loading && !data) return <PageSkeleton />;

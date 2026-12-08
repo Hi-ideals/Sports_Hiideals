@@ -114,7 +114,7 @@ export default function PublicLayout() {
           </div>
         </div>
         <p className="border-t border-white/5 py-5 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Sports Bidar · Powered by Hi Ideals Technologies Pvt Ltd · Videos are hosted and streamed by YouTube.
+          © {new Date().getFullYear()} Bidar Sports · Powered by Hi Ideals Technologies Pvt Ltd · Videos are hosted and streamed by YouTube.
         </p>
       </footer>
 
