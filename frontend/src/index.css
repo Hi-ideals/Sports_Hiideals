@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Hi Ideals brand (admin console) */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-200: #bfd3fe;
+  --color-brand-500: #1d5fd1;
+  --color-brand-600: #134bb0;
+  --color-brand-700: #0b3d91;
+  --color-brand-800: #0a3070;
+  --color-brand-900: #08234f;
+  --color-accent-400: #ffc233;
+  --color-accent-500: #f5a300;
+  --color-live: #ff1f4b;
+
+  /* Public site: deep night-stadium palette */
+  --color-ink-950: #05071a;
+  --color-ink-900: #0a0e27;
+  --color-ink-850: #0e1434;
+  --color-ink-800: #131a40;
+  --color-ink-700: #1c2552;
+  --color-glow-blue: #2f6bff;
+  --color-glow-violet: #8b3dff;
+  --color-glow-pink: #ff3d8b;
+  --color-glow-cyan: #22d3ee;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-live-ping: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-sheen: sheen 3.2s ease-in-out infinite;
+  --animate-ken-burns: ken-burns 14s ease-out both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-gradient: gradient-pan 8s ease infinite;
+  --animate-progress: progress linear both;
+  --animate-eq: eq 1s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes live-ping {
+    0% { transform: scale(1); opacity: 0.8; }
+    80%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes sheen {
+    0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+}
+
+/* ------------------------------------------------------------ gradients & effects */
+
+@utility bg-aurora {
+  background-image: linear-gradient(110deg, var(--color-glow-blue) 0%, var(--color-glow-violet) 50%, var(--color-glow-pink) 100%);
+}
+@utility bg-live-gradient {
+  background-image: linear-gradient(100deg, #ff1f4b 0%, #ff4d2e 55%, #ff8a00 100%);
+}
+@utility bg-gold-gradient {
+  background-image: linear-gradient(110deg, #ffd166 0%, #ffb020 50%, #ff7a18 100%);
+}
+@utility bg-replay-gradient {
+  background-image: linear-gradient(110deg, #10b981 0%, #06b6d4 100%);
+}
+@utility text-aurora {
+  background-image: linear-gradient(100deg, #7aa2ff 0%, #b78bff 45%, #ff7ab6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gold {
+  background-image: linear-gradient(100deg, #ffe08a 0%, #ffb020 60%, #ff7a18 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility glass {
+  background-color: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- admin console ---------- */
+  .input {
+    @apply block w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-800 shadow-[0_1px_2px_rgb(15_23_42/0.04)]
+      transition placeholder:text-slate-400 hover:border-slate-300
+      focus:border-glow-violet/60 focus:bg-white focus:ring-4 focus:ring-glow-violet/10 focus:outline-none
+      disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white/85 backdrop-blur
+      shadow-[0_1px_2px_rgb(15_23_42/0.04),0_12px_32px_-16px_rgb(30_27_75/0.18)];
+  }
+  .table-th {
+    @apply px-4 py-3 text-left text-[11px] font-bold tracking-[0.08em] whitespace-nowrap text-slate-500 uppercase;
+  }
+  .table-td {
+    @apply px-4 py-3.5 text-sm whitespace-nowrap text-slate-700;
+  }
+  /* section header inside a card */
+  .card-head {
+    @apply flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4;
+  }
+  .card-title {
+    @apply flex items-center gap-2.5 font-display text-base font-bold text-slate-900;
+  }
+  .icon-chip {
+    @apply grid size-8 shrink-0 place-items-center rounded-lg text-white shadow-[0_4px_12px_-4px_rgb(139_61_255/0.6)] bg-aurora;
+  }
+  .link-accent {
+    @apply text-sm font-semibold text-glow-violet transition hover:text-glow-pink;
+  }
+
+  /* ---------- public site ---------- */
+  .public-site {
+    @apply min-h-screen bg-ink-950 text-slate-100;
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(47 107 255 / 0.18), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 0%, rgb(139 61 255 / 0.16), transparent 60%),
+      radial-gradient(60rem 40rem at 50% 120%, rgb(255 61 139 / 0.1), transparent 60%);
+    background-attachment: fixed;
+  }
+  .btn-glow {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-bold text-white
+      shadow-[0_8px_30px_-6px_rgb(139_61_255/0.6)] transition duration-300 bg-aurora bg-[length:200%_100%]
+      hover:bg-[position:100%_0] hover:shadow-[0_10px_40px_-4px_rgb(255_61_139/0.7)] hover:-translate-y-0.5 active:translate-y-0
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .btn-glow-live {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-bold text-white
+      shadow-[0_8px_30px_-6px_rgb(255_31_75/0.7)] transition duration-300 bg-live-gradient
+      hover:shadow-[0_10px_44px_-2px_rgb(255_77_46/0.85)] hover:-translate-y-0.5 active:translate-y-0
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white glass
+      transition duration-300 hover:bg-white/15 hover:-translate-y-0.5
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  /* moving light stripe across a button / badge */
+  .sheen::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-white/35 to-transparent;
+  }
+  .section-title {
+    @apply flex items-center gap-3 font-display text-xl font-bold tracking-tight text-white sm:text-2xl;
+  }
+  .section-title::before {
+    content: '';
+    @apply h-6 w-1.5 rounded-full bg-aurora;
+  }
+}
+
+/* ------------------------------------------------------------ admin console look
+   Unlayered on purpose: these win over the per-page utility classes (hover:bg-slate-50 …),
+   so every table and list in the console gets the same treatment. */
+.admin-ui {
+  background-color: #f6f7fb;
+  background-image:
+    radial-gradient(48rem 28rem at 0% 0%, rgb(139 61 255 / 0.07), transparent 60%),
+    radial-gradient(40rem 26rem at 100% 0%, rgb(47 107 255 / 0.07), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%, rgb(255 61 139 / 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+.admin-ui table thead {
+  background-image: linear-gradient(90deg, #f5f3ff, #eef4ff 60%, #fdf2f8);
+}
+.admin-ui table tbody tr {
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.admin-ui table tbody tr:hover {
+  background-color: transparent;
+  background-image: linear-gradient(90deg, rgb(139 61 255 / 0.07), rgb(47 107 255 / 0.03) 45%, transparent);
+  box-shadow: inset 3px 0 0 #8b3dff;
+}
+.admin-ui .divide-y > li {
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.admin-ui .divide-y > li:hover {
+  box-shadow: inset 3px 0 0 #8b3dff;
+}
+.admin-ui main a.text-brand-700,
+.admin-ui main a.text-brand-600 {
+  transition: color 0.2s;
+}
+.admin-ui main a.text-brand-700:hover,
+.admin-ui main a.text-brand-600:hover {
+  color: var(--color-glow-violet);
+}
+
+/* Card titles: the leading icon becomes a gradient chip on every admin page. */
+.admin-ui .card-title > svg:first-child {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 10px;
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--color-glow-blue), var(--color-glow-violet) 55%, var(--color-glow-pink));
+  box-shadow: 0 4px 12px -4px rgb(139 61 255 / 0.6);
+}
