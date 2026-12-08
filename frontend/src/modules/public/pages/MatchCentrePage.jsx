@@ -49,7 +49,7 @@ function EmptyRail({ icon: Icon, children }) {
 function HomeSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="min-h-[86svh] bg-gradient-to-br from-ink-800 to-ink-950 sm:h-[78svh] sm:min-h-[520px] sm:max-h-[760px]" />
+      <div className="min-h-[86svh] bg-gradient-to-br from-ink-800 to-ink-950 sm:min-h-[clamp(520px,78svh,760px)]" />
       <div className="mx-auto flex max-w-7xl gap-5 overflow-hidden px-4 py-10 sm:px-6">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="aspect-video w-[300px] shrink-0 rounded-2xl bg-white/5" />

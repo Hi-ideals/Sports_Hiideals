@@ -40,7 +40,7 @@ export default function HeroCarousel({ slides, tournament }) {
 
   return (
     <section
-      className="relative isolate flex min-h-[86svh] w-full flex-col overflow-hidden sm:h-[78svh] sm:min-h-[520px] sm:max-h-[760px]"
+      className="relative isolate flex min-h-[86svh] w-full flex-col overflow-hidden sm:min-h-[clamp(520px,78svh,760px)]"
       aria-roledescription="carousel"
       aria-label="Featured matches"
       onMouseEnter={() => setPaused(true)}
