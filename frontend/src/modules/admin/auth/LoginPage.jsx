@@ -39,7 +39,7 @@ export default function LoginPage() {
         <div className="absolute inset-0 animate-gradient bg-aurora bg-[length:200%_200%] opacity-40" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgb(255_255_255/0.18),transparent_45%)]" />
         <div className="absolute -right-24 -bottom-24 size-96 rounded-full bg-glow-pink/30 blur-3xl" />
-        <div className="relative"><Logo light subtitle="Technologies Pvt Ltd" /></div>
+        <div className="relative"><Logo light /></div>
         <div>
           <h1 className="relative font-display text-5xl leading-tight font-black">
             Cricket Tournament

@@ -42,9 +42,9 @@ export default function Countdown({ to, compact = false }) {
   return (
     <div className="flex gap-2 sm:gap-3" role="timer" aria-label="Time until the match starts">
       {units.map(([label, v]) => (
-        <div key={label} className="relative min-w-16 overflow-hidden rounded-xl glass px-3 py-2.5 text-center sm:min-w-20">
+        <div key={label} className="relative min-w-14 overflow-hidden rounded-xl glass px-2 py-2 text-center sm:min-w-20 sm:px-3 sm:py-2.5">
           <div className="absolute inset-x-0 top-0 h-0.5 bg-aurora" />
-          <p className="font-display text-2xl font-extrabold text-white tabular-nums sm:text-4xl">{String(v).padStart(2, '0')}</p>
+          <p className="font-display text-xl font-extrabold text-white tabular-nums sm:text-4xl">{String(v).padStart(2, '0')}</p>
           <p className="text-[10px] font-semibold tracking-[0.2em] text-slate-400 uppercase">{label}</p>
         </div>
       ))}

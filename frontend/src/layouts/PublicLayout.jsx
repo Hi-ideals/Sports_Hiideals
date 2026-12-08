@@ -79,13 +79,14 @@ export default function PublicLayout() {
         </div>
       </header>
 
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="flex-1">
         <Outlet />
       </main>
 
-      <footer className="relative mt-10 border-t border-white/10 bg-ink-950/80">
+      {/* phones: room at the bottom so the floating bar never covers the footer */}
+      <footer className="relative mt-10 border-t border-white/10 bg-ink-950/80 pb-24 md:pb-0">
         <div className="absolute inset-x-0 top-0 h-px bg-aurora opacity-60" />
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-3">
           <div>
             <Logo light />
             <p className="mt-4 max-w-xs text-sm text-slate-400">
@@ -113,13 +114,13 @@ export default function PublicLayout() {
           </div>
         </div>
         <p className="border-t border-white/5 py-5 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Hi Ideals Technologies Pvt Ltd · Videos are hosted and streamed by YouTube.
+          © {new Date().getFullYear()} Sports Bidar · Powered by Hi Ideals Technologies Pvt Ltd · Videos are hosted and streamed by YouTube.
         </p>
       </footer>
 
       {/* phone bottom bar */}
       <nav
-        className="fixed inset-x-3 bottom-3 z-50 flex justify-around rounded-2xl border border-white/10 bg-ink-900/85 py-2 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex justify-around rounded-2xl border border-white/10 bg-ink-900/85 py-2 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:hidden"
         aria-label="Quick links"
       >
         {NAV.slice(0, 4).map(({ hash, label, icon: Icon }) => (

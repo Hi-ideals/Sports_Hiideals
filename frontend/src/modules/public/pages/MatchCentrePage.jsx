@@ -49,7 +49,7 @@ function EmptyRail({ icon: Icon, children }) {
 function HomeSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="h-[78svh] min-h-[520px] max-h-[760px] bg-gradient-to-br from-ink-800 to-ink-950" />
+      <div className="min-h-[86svh] bg-gradient-to-br from-ink-800 to-ink-950 sm:h-[78svh] sm:min-h-[520px] sm:max-h-[760px]" />
       <div className="mx-auto flex max-w-7xl gap-5 overflow-hidden px-4 py-10 sm:px-6">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="aspect-video w-[300px] shrink-0 rounded-2xl bg-white/5" />
@@ -65,7 +65,7 @@ export default function MatchCentrePage() {
   const [day, setDay] = useState(null);
 
   useEffect(() => {
-    document.title = 'Hi Ideals Cricket | Live & Replays';
+    document.title = 'Sports Bidar | Cricket Live & Replays';
   }, []);
 
   // Tournaments rarely change; refresh every 5 minutes.
@@ -253,7 +253,7 @@ export default function MatchCentrePage() {
             <h2 className="section-title">Schedule & results</h2>
             <p className="mt-1 pl-4.5 text-sm text-slate-400">All fixtures in IST</p>
           </div>
-          <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full glass p-1" role="tablist" aria-label="Filter matches">
+          <div className="no-scrollbar flex w-full gap-1 overflow-x-auto rounded-full glass p-1 sm:w-auto" role="tablist" aria-label="Filter matches">
             {FILTERS.map(({ key, label }) => (
               <button
                 key={key}
@@ -264,7 +264,7 @@ export default function MatchCentrePage() {
                   setFilter(key);
                   setDay(null);
                 }}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                className={`flex-1 shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap transition sm:flex-none sm:px-4 sm:text-sm ${
                   filter === key ? 'bg-aurora text-white shadow-[0_4px_18px_-4px_rgb(139_61_255/0.8)]' : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -327,16 +327,16 @@ export default function MatchCentrePage() {
       {teams.length > 0 && (
         <section id="teams" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-8 sm:px-6">
           <h2 className="section-title">The teams</h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {teams.map((t, i) => (
               <div
                 key={t.id}
-                className="group relative flex animate-fade-up items-center gap-4 overflow-hidden rounded-2xl glass p-4 transition duration-300 hover:-translate-y-1 hover:bg-white/10"
+                className="group relative flex animate-fade-up flex-col items-center gap-3 overflow-hidden rounded-2xl glass p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10 sm:flex-row sm:gap-4 sm:text-left"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <TeamAvatar team={t} size="size-14" glow className="transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg]" />
-                <div className="min-w-0">
-                  <p className="truncate font-display font-bold text-white">{t.name}</p>
+                <TeamAvatar team={t} size="size-14" glow className="shrink-0 transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg]" />
+                <div className="w-full min-w-0">
+                  <p className="font-display text-sm leading-snug font-bold text-balance text-white sm:truncate sm:text-base">{t.name}</p>
                   <p className="text-xs font-semibold tracking-widest text-slate-400 uppercase">{t.short_name}</p>
                 </div>
               </div>
@@ -347,17 +347,17 @@ export default function MatchCentrePage() {
 
       {/* closing banner */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl p-8 sm:p-12">
+        <div className="relative overflow-hidden rounded-3xl p-6 sm:p-12">
           <div className="absolute inset-0 animate-gradient bg-aurora bg-[length:200%_200%]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgb(255_255_255/0.3),transparent_50%)]" />
           <div className="relative flex flex-wrap items-center justify-between gap-6">
             <div>
-              <p className="font-display text-3xl font-black text-white sm:text-4xl">Never miss a moment.</p>
+              <p className="font-display text-2xl font-black text-white sm:text-4xl">Never miss a moment.</p>
               <p className="mt-2 max-w-lg text-white/85">
                 Live matches switch to the full replay on the same page – just come back and press play.
               </p>
             </div>
-            <a href="#schedule" className="rounded-full bg-white px-6 py-3 text-sm font-bold text-ink-900 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl">
+            <a href="#schedule" className="w-full rounded-full bg-white px-6 py-3 text-center text-sm font-bold text-ink-900 shadow-xl sm:w-auto transition hover:-translate-y-0.5 hover:shadow-2xl">
               See the schedule
             </a>
           </div>

@@ -40,7 +40,7 @@ export default function HeroCarousel({ slides, tournament }) {
 
   return (
     <section
-      className="relative isolate h-[78svh] min-h-[520px] max-h-[760px] w-full overflow-hidden"
+      className="relative isolate flex min-h-[86svh] w-full flex-col overflow-hidden sm:h-[78svh] sm:min-h-[520px] sm:max-h-[760px]"
       aria-roledescription="carousel"
       aria-label="Featured matches"
       onMouseEnter={() => setPaused(true)}
@@ -62,20 +62,23 @@ export default function HeroCarousel({ slides, tournament }) {
       {/* background art, re-mounted per slide so the Ken Burns zoom replays */}
       <div key={`bg-${m.id}`} className="absolute inset-0 -z-10 animate-fade-in">
         <div className="size-full animate-ken-burns">
-          <PosterArt match={m} big eager imgClassName="md:translate-x-[30%] lg:translate-x-[26%]" />
+          {/* phones: art sits in the top half, behind the header, away from the text */}
+          <PosterArt match={m} big eager imgClassName="-translate-y-[18%] sm:translate-y-0 md:translate-x-[30%] lg:translate-x-[26%]" />
         </div>
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/10" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/60" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/70 to-ink-950/50 sm:via-transparent sm:to-ink-950/60" />
       <div className="absolute -bottom-40 -left-40 -z-10 size-[36rem] rounded-full bg-glow-violet/25 blur-3xl" />
 
-      <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pt-24 pb-28 sm:px-6 sm:pb-32">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-24 pb-24 sm:px-6 sm:pb-32">
         <div key={`txt-${m.id}`} className="max-w-2xl">
-          <p className="flex animate-fade-up items-center gap-2 text-xs font-bold tracking-[0.25em] text-slate-300 uppercase">
-            <Trophy className="size-4 text-amber-300" />
+          <p className="flex animate-fade-up flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold tracking-[0.14em] text-slate-300 uppercase sm:text-xs sm:tracking-[0.25em]">
+            <Trophy className="size-4 shrink-0 text-amber-300" />
             <span className="text-gold">{tournament?.name}</span>
-            <span className="text-slate-500">·</span>
-            {STAGE_LABELS[m.stage]}
+            <span className="whitespace-nowrap">
+              <span className="mr-2 text-slate-500">·</span>
+              {STAGE_LABELS[m.stage]}
+            </span>
           </p>
 
           <div className="mt-4 flex animate-fade-up flex-wrap items-center gap-3 [animation-delay:80ms]">
@@ -83,15 +86,15 @@ export default function HeroCarousel({ slides, tournament }) {
             <span className="text-sm font-semibold text-slate-300">{KICKER[m.match_status]}</span>
           </div>
 
-          <h1 className="mt-4 animate-fade-up font-display text-4xl leading-[1.05] font-black tracking-tight text-white [animation-delay:160ms] sm:text-6xl">
+          <h1 className="mt-4 animate-fade-up font-display text-[1.85rem] leading-[1.08] font-black tracking-tight text-balance text-white [animation-delay:160ms] sm:text-5xl lg:text-6xl">
             {m.team_a.name}
-            <span className="mx-3 text-aurora italic">vs</span>
+            <span className="mx-2 text-aurora italic sm:mx-3">vs</span>
             <br className="hidden sm:block" />
             {m.team_b.name}
           </h1>
 
-          <div className="mt-5 flex animate-fade-up flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300 [animation-delay:240ms]">
-            <span className="flex items-center -space-x-2">
+          <div className="mt-4 flex animate-fade-up flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-slate-300 [animation-delay:240ms] sm:mt-5 sm:gap-x-5 sm:text-sm">
+            <span className="hidden items-center -space-x-2 sm:flex">
               <TeamAvatar team={m.team_a} size="size-8" glow />
               <TeamAvatar team={m.team_b} size="size-8" glow />
             </span>
@@ -112,19 +115,19 @@ export default function HeroCarousel({ slides, tournament }) {
             </p>
           )}
 
-          <div className="mt-7 flex animate-fade-up flex-wrap items-center gap-3 [animation-delay:320ms]">
+          <div className="mt-6 flex animate-fade-up flex-wrap items-center gap-3 [animation-delay:320ms] sm:mt-7">
             {live ? (
-              <Link to={`/match/${m.match_code}`} className="btn-glow-live sheen px-7 text-base">
+              <Link to={`/match/${m.match_code}`} className="btn-glow-live sheen flex-1 px-6 text-base sm:flex-none sm:px-7">
                 <Play className="size-5 fill-current" /> Watch live
               </Link>
             ) : m.match_status === 'REPLAY_AVAILABLE' ? (
-              <Link to={`/match/${m.match_code}`} className="btn-glow sheen px-7 text-base">
+              <Link to={`/match/${m.match_code}`} className="btn-glow sheen flex-1 px-6 text-base sm:flex-none sm:px-7">
                 <Play className="size-5 fill-current" /> Watch replay
               </Link>
             ) : m.match_status === 'UPCOMING' ? (
               <Countdown to={m.scheduled_at} compact />
             ) : null}
-            <Link to={`/match/${m.match_code}`} className="btn-ghost-light">
+            <Link to={`/match/${m.match_code}`} className="btn-ghost-light flex-1 sm:flex-none">
               <Info className="size-4" /> Match details
             </Link>
           </div>
@@ -133,7 +136,7 @@ export default function HeroCarousel({ slides, tournament }) {
 
       {/* controls */}
       {count > 1 && (
-        <div className="absolute inset-x-0 bottom-8 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="absolute inset-x-0 bottom-6 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:bottom-8 sm:px-6">
           <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
             {slides.map((s, i) => (
               <button

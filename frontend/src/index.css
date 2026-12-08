@@ -179,7 +179,7 @@
 
   /* ---------- public site ---------- */
   .public-site {
-    @apply min-h-screen bg-ink-950 text-slate-100;
+    @apply min-h-screen overflow-x-clip bg-ink-950 text-slate-100;
     background-image:
       radial-gradient(60rem 40rem at 10% -10%, rgb(47 107 255 / 0.18), transparent 60%),
       radial-gradient(50rem 36rem at 100% 0%, rgb(139 61 255 / 0.16), transparent 60%),

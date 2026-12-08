@@ -40,16 +40,17 @@ const KICKER = {
 function StatePanel({ match, icon: Icon, title, children }) {
   return (
     <div className="rounded-2xl bg-aurora p-[2px] shadow-[0_20px_80px_-20px_rgb(139_61_255/0.6)]">
-      <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[14px] p-6 text-center">
+      {/* phones: grows with its text (a fixed 16:9 box clipped it); 16:9 from sm up */}
+      <div className="relative flex min-h-[15rem] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[14px] px-5 py-8 text-center sm:aspect-video sm:min-h-0 sm:p-6">
         <div className="absolute inset-0 scale-110 opacity-60 blur-md">
           <PosterArt match={match} />
         </div>
         <div className="absolute inset-0 bg-ink-950/70" />
-        <div className="relative flex flex-col items-center gap-4">
-          <span className="grid size-14 animate-float place-items-center rounded-2xl glass">
-            <Icon className="size-7 text-white" />
+        <div className="relative flex flex-col items-center gap-3 sm:gap-4">
+          <span className="grid size-12 animate-float place-items-center rounded-2xl glass sm:size-14">
+            <Icon className="size-6 text-white sm:size-7" />
           </span>
-          <h2 className="font-display text-xl font-bold text-white sm:text-3xl">{title}</h2>
+          <h2 className="font-display text-lg leading-snug font-bold text-balance text-white sm:text-3xl">{title}</h2>
           {children}
         </div>
       </div>
@@ -90,7 +91,7 @@ export default function MatchPage() {
   const more = useMemo(() => groupMatches((others || []).filter((m) => m.match_code !== code)), [others, code]);
 
   useEffect(() => {
-    if (match) document.title = `${match.team_a.short_name} vs ${match.team_b.short_name} · ${match.match_code} | Hi Ideals Cricket`;
+    if (match) document.title = `${match.team_a.short_name} vs ${match.team_b.short_name} · ${match.match_code} | Sports Bidar`;
   }, [match]);
 
   if (loading && !data) return <PageSkeleton />;
@@ -165,46 +166,46 @@ export default function MatchPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink-950/40 via-ink-950/70 to-ink-950" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+      <div className="relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24">
         <Link to="/" className="group inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-white">
           <ArrowLeft className="size-4 transition group-hover:-translate-x-1" /> Match centre
         </Link>
 
-        <div className="mt-5 flex animate-fade-up flex-wrap items-center gap-3">
+        <div className="mt-4 flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-2 sm:mt-5">
           <StatusTag status={status} size="lg" />
           <span className="text-sm font-semibold text-slate-300">{KICKER[status]}</span>
         </div>
-        <h1 className="mt-3 animate-fade-up font-display text-3xl leading-tight font-black tracking-tight text-white [animation-delay:80ms] sm:text-5xl">
+        <h1 className="mt-3 animate-fade-up font-display text-[1.65rem] leading-tight font-black tracking-tight text-balance text-white [animation-delay:80ms] sm:text-5xl">
           {match.team_a.name} <span className="text-aurora italic">vs</span> {match.team_b.name}
         </h1>
-        <p className="mt-2 flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-400 [animation-delay:140ms]">
-          <span className="flex items-center gap-1.5">
-            <Trophy className="size-4 text-amber-300" /> <span className="text-gold font-semibold">{match.tournament_name}</span>
+        <div className="mt-2 flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-400 [animation-delay:140ms]">
+          <span className="flex w-full items-center gap-1.5 sm:w-auto">
+            <Trophy className="size-4 shrink-0 text-amber-300" /> <span className="text-gold font-semibold">{match.tournament_name}</span>
           </span>
-          <span>·</span>
-          <span>{STAGE_LABELS[match.stage]}</span>
-          <span>·</span>
-          <span className="font-mono">{match.match_code}</span>
-        </p>
+          <span className="hidden sm:inline">·</span>
+          <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-xs ring-1 ring-white/10 sm:bg-transparent sm:p-0 sm:text-sm sm:ring-0">{STAGE_LABELS[match.stage]}</span>
+          <span className="hidden sm:inline">·</span>
+          <span className="rounded-full bg-white/5 px-2.5 py-0.5 font-mono text-xs ring-1 ring-white/10 sm:bg-transparent sm:p-0 sm:text-sm sm:ring-0">{match.match_code}</span>
+        </div>
 
         <div className="mt-6 animate-fade-up [animation-delay:200ms]">{stage}</div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {/* scoreboard */}
-          <section className="relative overflow-hidden rounded-3xl glass p-6 sm:p-8 lg:col-span-2">
+          <section className="relative overflow-hidden rounded-3xl glass p-5 sm:p-8 lg:col-span-2">
             <div className="absolute -top-24 -left-24 size-64 rounded-full opacity-30 blur-3xl" style={{ backgroundImage: teamGradient(match.team_a) }} />
             <div className="absolute -right-24 -bottom-24 size-64 rounded-full opacity-30 blur-3xl" style={{ backgroundImage: teamGradient(match.team_b) }} />
-            <div className="relative flex items-center justify-around gap-4">
+            <div className="relative flex items-start justify-around gap-3 sm:items-center sm:gap-4">
               {[match.team_a, match.team_b].map((t, i) => (
-                <div key={t.id} className={`flex flex-1 flex-col items-center gap-3 text-center ${i === 1 ? 'order-3' : ''}`}>
-                  <TeamAvatar team={t} size="size-20 sm:size-24" glow className="animate-float" />
-                  <div>
-                    <p className="font-display text-lg font-bold text-white sm:text-xl">{t.name}</p>
+                <div key={t.id} className={`flex min-w-0 flex-1 flex-col items-center gap-2.5 text-center sm:gap-3 ${i === 1 ? 'order-3' : ''}`}>
+                  <TeamAvatar team={t} size="size-16 sm:size-24" glow className="animate-float" />
+                  <div className="min-w-0">
+                    <p className="font-display text-[15px] leading-snug font-bold text-balance text-white sm:text-xl">{t.name}</p>
                     <p className="text-xs font-semibold tracking-widest text-slate-400 uppercase">{t.short_name}</p>
                   </div>
                 </div>
               ))}
-              <span className="order-2 grid size-14 shrink-0 place-items-center rounded-full bg-aurora font-display text-lg font-black text-white italic shadow-[0_8px_30px_-6px_rgb(139_61_255/0.8)]">
+              <span className="order-2 mt-3 grid size-11 shrink-0 place-items-center rounded-full bg-aurora font-display text-base font-black text-white italic shadow-[0_8px_30px_-6px_rgb(139_61_255/0.8)] sm:mt-0 sm:size-14 sm:text-lg">
                 VS
               </span>
             </div>
@@ -216,7 +217,7 @@ export default function MatchPage() {
           </section>
 
           {/* match info */}
-          <aside className="space-y-4 rounded-3xl glass p-6 text-sm">
+          <aside className="space-y-4 rounded-3xl glass p-5 text-sm sm:p-6">
             <p className="text-xs font-bold tracking-[0.2em] text-slate-500 uppercase">Match info</p>
             <p className="flex items-center gap-3 text-slate-200">
               <span className="grid size-9 place-items-center rounded-xl bg-white/10">
