@@ -15,3 +15,15 @@ backend/backups/
 
 # Local Claude Code settings
 .claude/
+/backups/
+
+# Docker deployment files (kept off GitHub, uploaded to the server directly)
+docker-compose.yml
+.env.docker.example
+backend/Dockerfile
+backend/.dockerignore
+frontend/Dockerfile
+frontend/.dockerignore
+frontend/nginx.conf
+docker-deploy.zip
+docker-deploy/
